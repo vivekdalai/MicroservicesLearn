@@ -1,0 +1,3 @@
+rootProject.name = 'microservices-learning'
+
+include 'product-service', 'order-service'
