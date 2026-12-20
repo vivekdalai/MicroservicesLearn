@@ -7,6 +7,8 @@ import java.net.URI;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -14,6 +16,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Component
 public class ProductClient {
+
+    private static final Logger LOG = LoggerFactory.getLogger(ProductClient.class);
 
     private final URI productBaseUrl;
 
@@ -33,6 +37,7 @@ public class ProductClient {
             connection.setReadTimeout(2_000);
             connection.setInstanceFollowRedirects(false);
 
+            LOG.debug("Calling Product service for product {}", id);
             int status = connection.getResponseCode();
             if (status == HttpURLConnection.HTTP_NOT_FOUND) {
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found");

@@ -33,6 +33,12 @@ Each service defines its label color in `logging.pattern.console` in its own con
 
 Change the color in braces after the service label, then restart the services. The `spring.output.ansi.enabled` setting keeps the colors visible when Gradle captures the logs.
 
+## Follow requests in the logs
+
+The console shows each Spring MVC request and its response status. A call to `/orders/product/1` produces an Order entry for that path and a Product entry for `/products/1`.
+
+Tomcat also writes one access log entry per request to `build/tomcat/<service-name>/logs/` relative to each service's working directory. With `bootRun`, that directory is the service module.
+
 ## Fetch the dummy product
 
 With both services running, call Product directly or fetch the same record through Order.
