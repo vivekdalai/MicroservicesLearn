@@ -1,8 +1,19 @@
 # Commands
 
+## Start one service
+
+Install JDK 17 and run the command for the service you want from the repository root.
+
+| Service | Command | Port |
+| --- | --- | --- |
+| Product | `./gradlew :product-service:bootRun` | 8081 |
+| Order | `./gradlew :order-service:bootRun` | 8082 |
+
+Order starts on its own. To fetch products through Order, start Product in a separate terminal or start both services together.
+
 ## Start both services
 
-From the project root, run:
+From the repository root, run the following command.
 
 ```bash
 ./gradlew --parallel --console=plain bootRun
